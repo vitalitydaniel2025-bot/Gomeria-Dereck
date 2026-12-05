@@ -1,278 +1,218 @@
 <!DOCTYPE html>
 <html lang="es-AR">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gomería Móvil Dereck | Auxilio de gomería en Barracas y CABA</title>
-<meta name="description" content="¿Pinchaste en CABA? Gomería móvil en Barracas para motos, autos y utilitarios: reparamos o cambiamos tu neumático donde estés. Lunes a sábado de 8 a 19 hs. WhatsApp 11 2365-9346.">
+<title>Gomería Móvil Dereck | Auxilio de neumáticos para motos y autos en Barracas y CABA</title>
+<meta name="description" content="Gomería móvil en Barracas, CABA. Reparamos o cambiamos el neumático de tu moto o auto en el lugar, sin grúa. Lunes a sábado de 8 a 19 hs. WhatsApp 11 2365-9346.">
 <meta name="theme-color" content="#0F1115">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
 <script>
-tailwind.config = {
-  theme: { extend: {
-    colors: { carbon:'#0F1115', asfalto:'#1A1D24', vial:'#FACC15', wa:'#25D366' },
-    fontFamily: { display:['Montserrat','sans-serif'], sans:['Inter','sans-serif'] }
-  } }
-}
+tailwind.config = { theme: { extend: {
+  colors: { carbon:'#0F1115', asfalto:'#1A1D24', vial:'#FACC15', wa:'#25D366' },
+  fontFamily: { display:['Montserrat','sans-serif'], sans:['Inter','sans-serif'] }
+}}};
 </script>
 <style>
-  html { scroll-behavior: smooth; }
-  body { background:#0F1115; color:#e5e7eb; }
-  .hero-bg {
-    background-color:#1A1D24;
+  html{scroll-behavior:smooth}
+  body{background:#0F1115;color:#e5e7eb}
+  .hero-bg{
     background-image:
-      linear-gradient(180deg, rgba(15,17,21,.80) 0%, rgba(15,17,21,.92) 70%, #0F1115 100%),
-      url('https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1400&q=70'),
-      repeating-linear-gradient(135deg, #1A1D24 0 14px, #161920 14px 28px);
-    background-size: cover; background-position: center;
-  }
-  .band-bg {
-    background-color:#1A1D24;
-    background-image:
-      linear-gradient(90deg, rgba(15,17,21,.92), rgba(15,17,21,.75)),
-      url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1400&q=70'),
-      repeating-linear-gradient(135deg, #1A1D24 0 14px, #161920 14px 28px);
-    background-size: cover; background-position: center;
-  }
-  .pulse-dot { animation: pulse 1.6s infinite; }
-  @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(37,211,102,.7)} 70%{box-shadow:0 0 0 9px rgba(37,211,102,0)} 100%{box-shadow:0 0 0 0 rgba(37,211,102,0)} }
-  .faq-panel { display:grid; grid-template-rows:0fr; transition:grid-template-rows .25s ease; }
-  .faq-panel > div { overflow:hidden; }
-  .faq-open .faq-panel { grid-template-rows:1fr; }
-  .faq-open .chev { transform:rotate(180deg); }
-  .chev { transition:transform .25s ease; }
-  a:focus-visible, button:focus-visible { outline:3px solid #FACC15; outline-offset:3px; }
-  @media (prefers-reduced-motion: reduce) { .pulse-dot{animation:none} html{scroll-behavior:auto} .faq-panel,.chev{transition:none} }
+      linear-gradient(180deg,rgba(15,17,21,.78) 0%,rgba(15,17,21,.92) 70%,#0F1115 100%),
+      url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=70'),
+      repeating-linear-gradient(45deg,#1A1D24 0 14px,#15181e 14px 28px);
+    background-size:cover;background-position:center}
+  .stripe{background:repeating-linear-gradient(-45deg,#FACC15 0 14px,#0F1115 14px 28px)}
+  .pulse-dot{animation:pulse 1.8s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}50%{box-shadow:0 0 0 7px rgba(37,211,102,0)}}
+  .faq-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease}
+  .faq-body>div{overflow:hidden}
+  .faq-item[data-open="true"] .faq-body{grid-template-rows:1fr}
+  .faq-item[data-open="true"] .chev{transform:rotate(180deg)}
+  .chev{transition:transform .25s ease}
+  a:focus-visible,button:focus-visible{outline:3px solid #FACC15;outline-offset:3px}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body class="font-sans antialiased">
 
 <!-- HEADER -->
 <header class="sticky top-0 z-50 bg-carbon/95 backdrop-blur border-b border-white/10">
-  <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
-    <a href="#" class="flex items-center gap-2 font-display font-black text-white leading-none">
-      <i data-lucide="circle-dot" class="w-7 h-7 text-vial shrink-0"></i>
-      <span class="text-[13px] sm:text-base tracking-wide">GOMERÍA MÓVIL<br><span class="text-vial">DERECK</span></span>
+  <div class="max-w-6xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
+    <a href="#top" class="flex items-center gap-2 min-w-0">
+      <span class="grid place-items-center w-9 h-9 rounded-full bg-vial text-carbon shrink-0"><i data-lucide="circle-dot" class="w-5 h-5"></i></span>
+      <span class="font-display font-black text-sm sm:text-base leading-tight tracking-tight text-white">GOMERÍA MÓVIL<br><span class="text-vial">DERECK</span></span>
     </a>
-    <a href="tel:+541123659346" class="inline-flex items-center gap-2 bg-vial text-carbon font-display font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-lg">
-      <i data-lucide="phone-call" class="w-4 h-4"></i> LLAMAR AHORA
-    </a>
+    <div class="flex items-center gap-3">
+      <p class="hidden md:flex items-center gap-2 text-xs text-gray-300"><span class="pulse-dot w-2.5 h-2.5 rounded-full bg-wa"></span>Atención de Lun a Sáb de 8 a 19 hs</p>
+      <a href="tel:+541123659346" class="flex items-center gap-1.5 bg-vial text-carbon font-display font-extrabold text-xs sm:text-sm px-3.5 py-2.5 rounded-lg active:scale-95"><i data-lucide="phone" class="w-4 h-4"></i>LLAMAR AHORA</a>
+    </div>
   </div>
-  <div class="bg-asfalto border-t border-white/5">
-    <p class="max-w-5xl mx-auto px-4 py-1.5 flex items-center gap-2 text-xs text-gray-300">
-      <span class="pulse-dot inline-block w-2.5 h-2.5 rounded-full bg-wa"></span>
-      Atención de Lun a Sáb de 8 a 19 hs
-    </p>
-  </div>
+  <p class="md:hidden flex items-center justify-center gap-2 text-[11px] text-gray-300 bg-asfalto py-1.5"><span class="pulse-dot w-2 h-2 rounded-full bg-wa"></span>Atención de Lun a Sáb de 8 a 19 hs</p>
 </header>
 
-<main>
+<main id="top">
 <!-- HERO -->
 <section class="hero-bg">
-  <div class="max-w-5xl mx-auto px-4 pt-12 pb-14 sm:pt-20 sm:pb-24">
-    <p class="inline-block bg-vial/10 border border-vial/40 text-vial font-display font-bold text-[11px] sm:text-xs tracking-wider px-3 py-1.5 rounded-full">
-      AUXILIO EN VÍA PÚBLICA Y A DOMICILIO • BARRACAS Y CABA
-    </p>
-    <h1 class="mt-5 font-display font-black text-white text-4xl sm:text-6xl leading-[1.05] max-w-3xl">
-      ¿Pinchaste en CABA? Vamos hasta donde estés.
-    </h1>
-    <p class="mt-5 text-gray-300 text-base sm:text-xl max-w-xl">
-      Para motos, autos y utilitarios: taller móvil equipado para reparar o cambiar tu neumático en el lugar. Llegada rápida sin necesidad de grúa.
-    </p>
-    <div class="mt-8 flex flex-col sm:flex-row gap-3 max-w-xl">
-      <a href="https://wa.me/5491123659346?text=Hola%20Dereck!%20Necesito%20auxilio%20con%20una%20goma%2C%20te%20paso%20mi%20ubicaci%C3%B3n%3A" target="_blank" rel="noopener"
-         class="flex items-center justify-center gap-3 bg-wa text-carbon font-display font-black text-base sm:text-lg px-6 py-5 rounded-xl shadow-lg shadow-wa/20">
-        <i data-lucide="message-circle" class="w-6 h-6"></i> PEDIR AUXILIO POR WHATSAPP
+  <div class="max-w-3xl mx-auto px-5 pt-10 pb-14 sm:pt-20 sm:pb-24">
+    <p class="inline-block bg-vial text-carbon font-display font-extrabold text-[11px] sm:text-xs px-3 py-1.5 rounded">AUXILIO EN VÍA PÚBLICA Y A DOMICILIO • BARRACAS Y CABA</p>
+    <h1 class="font-display font-black text-4xl sm:text-6xl leading-[1.05] text-white mt-5">¿Pinchaste en CABA? <span class="text-vial">Vamos hasta donde estés.</span></h1>
+    <p class="mt-5 text-lg sm:text-xl text-gray-200 max-w-xl">Taller móvil equipado para reparar o cambiar el neumático de tu <strong class="text-white">moto</strong>, auto o utilitario en el lugar. Llegada rápida sin necesidad de grúa.</p>
+    <div class="mt-8 flex flex-col gap-3 sm:max-w-md">
+      <a href="https://wa.me/5491123659346?text=Hola%20Dereck!%20Necesito%20auxilio%20con%20una%20goma%2C%20te%20paso%20mi%20ubicaci%C3%B3n%3A" target="_blank" rel="noopener" class="flex items-center justify-center gap-3 bg-wa text-carbon font-display font-black text-base sm:text-lg py-5 rounded-xl shadow-lg shadow-wa/20 active:scale-[.98]">
+        <i data-lucide="message-circle" class="w-6 h-6"></i>PEDIR AUXILIO POR WHATSAPP
       </a>
-      <a href="tel:+541123659346"
-         class="flex items-center justify-center gap-2 border-2 border-white/30 text-white font-display font-bold px-6 py-4 rounded-xl">
-        <i data-lucide="phone" class="w-5 h-5 text-vial"></i> Llamar al 11 2365-9346
+      <a href="tel:+541123659346" class="flex items-center justify-center gap-2 border-2 border-white/30 text-white font-display font-bold py-3.5 rounded-xl active:scale-[.98]">
+        <i data-lucide="phone" class="w-5 h-5 text-vial"></i>Llamar al 11 2365-9346
+      </a>
+      <a href="https://wa.me/c/5491123659346" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 border-2 border-vial/60 text-vial font-display font-bold py-3.5 rounded-xl active:scale-[.98]">
+        <i data-lucide="store" class="w-5 h-5"></i>Ver catálogo en WhatsApp
       </a>
     </div>
-    <a href="https://wa.me/c/5491123659346" target="_blank" rel="noopener noreferrer"
-       class="mt-3 inline-flex items-center justify-center gap-2 border border-vial/60 bg-vial/10 text-vial font-display font-bold text-sm px-5 py-3 rounded-xl max-w-xl w-full sm:w-auto">
-      <i data-lucide="store" class="w-5 h-5"></i> Ver catálogo de servicios y productos en WhatsApp
-    </a>
   </div>
+  <div class="stripe h-2"></div>
 </section>
 
 <!-- PASOS -->
-<section class="bg-carbon">
-  <div class="max-w-5xl mx-auto px-4 py-14">
-    <h2 class="font-display font-black text-white text-2xl sm:text-4xl">Cómo funciona en 3 pasos</h2>
-    <ol class="mt-8 grid gap-4 sm:grid-cols-3">
-      <li class="bg-asfalto border border-white/10 rounded-2xl p-5">
-        <div class="flex items-center gap-3">
-          <span class="grid place-items-center w-10 h-10 rounded-full bg-vial text-carbon font-display font-black">1</span>
-          <i data-lucide="map-pin" class="w-6 h-6 text-vial"></i>
-        </div>
-        <h3 class="mt-4 font-display font-extrabold text-white text-lg">Mandanos tu ubicación</h3>
-        <p class="mt-1 text-gray-400 text-sm">Compartinos tu ubicación actual por WhatsApp.</p>
+<section class="bg-asfalto">
+  <div class="max-w-5xl mx-auto px-5 py-14 sm:py-20">
+    <h2 class="font-display font-black text-3xl sm:text-4xl text-white">Cómo funciona en 3 pasos</h2>
+    <ol class="mt-8 grid gap-4 md:grid-cols-3">
+      <li class="rounded-xl border border-white/10 bg-carbon p-5">
+        <div class="flex items-center gap-3"><span class="grid place-items-center w-10 h-10 rounded-full bg-vial text-carbon font-display font-black">1</span><i data-lucide="map-pin" class="w-6 h-6 text-vial"></i></div>
+        <h3 class="font-display font-extrabold text-lg text-white mt-4">Mandanos tu ubicación</h3>
+        <p class="mt-1.5 text-gray-400">Escribinos por WhatsApp y compartinos tu ubicación actual.</p>
       </li>
-      <li class="bg-asfalto border border-white/10 rounded-2xl p-5">
-        <div class="flex items-center gap-3">
-          <span class="grid place-items-center w-10 h-10 rounded-full bg-vial text-carbon font-display font-black">2</span>
-          <i data-lucide="receipt" class="w-6 h-6 text-vial"></i>
-        </div>
-        <h3 class="mt-4 font-display font-extrabold text-white text-lg">Presupuesto al instante</h3>
-        <p class="mt-1 text-gray-400 text-sm">Te pasamos el precio al momento y sin sorpresas.</p>
+      <li class="rounded-xl border border-white/10 bg-carbon p-5">
+        <div class="flex items-center gap-3"><span class="grid place-items-center w-10 h-10 rounded-full bg-vial text-carbon font-display font-black">2</span><i data-lucide="receipt" class="w-6 h-6 text-vial"></i></div>
+        <h3 class="font-display font-extrabold text-lg text-white mt-4">Presupuesto al instante</h3>
+        <p class="mt-1.5 text-gray-400">Te pasamos el precio en el momento y sin sorpresas.</p>
       </li>
-      <li class="bg-asfalto border border-white/10 rounded-2xl p-5">
-        <div class="flex items-center gap-3">
-          <span class="grid place-items-center w-10 h-10 rounded-full bg-vial text-carbon font-display font-black">3</span>
-          <i data-lucide="truck" class="w-6 h-6 text-vial"></i>
-        </div>
-        <h3 class="mt-4 font-display font-extrabold text-white text-lg">Llegamos y seguís viaje</h3>
-        <p class="mt-1 text-gray-400 text-sm">Vamos con el taller móvil, lo resolvemos en el lugar y listo.</p>
+      <li class="rounded-xl border border-white/10 bg-carbon p-5">
+        <div class="flex items-center gap-3"><span class="grid place-items-center w-10 h-10 rounded-full bg-vial text-carbon font-display font-black">3</span><i data-lucide="truck" class="w-6 h-6 text-vial"></i></div>
+        <h3 class="font-display font-extrabold text-lg text-white mt-4">Llegamos y seguís viaje</h3>
+        <p class="mt-1.5 text-gray-400">Vamos con el taller móvil, lo resolvemos ahí mismo y listo.</p>
       </li>
     </ol>
   </div>
 </section>
 
 <!-- SERVICIOS -->
-<section class="band-bg">
-  <div class="max-w-5xl mx-auto px-4 py-14">
-    <h2 class="font-display font-black text-white text-2xl sm:text-4xl">Qué resolvemos</h2>
+<section class="bg-carbon">
+  <div class="max-w-5xl mx-auto px-5 py-14 sm:py-20">
+    <h2 class="font-display font-black text-3xl sm:text-4xl text-white">Qué hacemos por tu auto</h2>
     <div class="mt-8 grid gap-4 sm:grid-cols-2">
-      <article class="bg-carbon/80 border border-white/10 rounded-2xl p-5 flex gap-4">
+      <article class="rounded-xl border border-white/10 bg-asfalto p-5 flex gap-4">
         <i data-lucide="wrench" class="w-8 h-8 text-vial shrink-0"></i>
-        <div>
-          <h3 class="font-display font-extrabold text-white">Parchado y reparación en el lugar</h3>
-          <p class="mt-1 text-gray-400 text-sm">Reparamos la pinchadura sin que tengas que mover el auto.</p>
-        </div>
+        <div><h3 class="font-display font-extrabold text-lg text-white">Parchado y reparación en el lugar</h3><p class="mt-1 text-gray-400">Reparamos la pinchadura sin que tengas que mover el auto.</p></div>
       </article>
-      <article class="bg-carbon/80 border border-white/10 rounded-2xl p-5 flex gap-4">
-        <i data-lucide="circle-dot" class="w-8 h-8 text-vial shrink-0"></i>
-        <div>
-          <h3 class="font-display font-extrabold text-white">Cambio por rueda de auxilio</h3>
-          <p class="mt-1 text-gray-400 text-sm">Ideal si tenés tuercas clavadas, antirrobo o no tenés herramientas.</p>
-        </div>
+      <article class="rounded-xl border border-white/10 bg-asfalto p-5 flex gap-4">
+        <i data-lucide="refresh-cw" class="w-8 h-8 text-vial shrink-0"></i>
+        <div><h3 class="font-display font-extrabold text-lg text-white">Cambio por rueda de auxilio</h3><p class="mt-1 text-gray-400">Ideal si tenés tuercas clavadas, antirrobo o no tenés herramientas.</p></div>
       </article>
-      <article class="bg-carbon/80 border border-white/10 rounded-2xl p-5 flex gap-4">
+      <article class="rounded-xl border border-white/10 bg-asfalto p-5 flex gap-4">
         <i data-lucide="gauge" class="w-8 h-8 text-vial shrink-0"></i>
-        <div>
-          <h3 class="font-display font-extrabold text-white">Inflado y control de presión</h3>
-          <p class="mt-1 text-gray-400 text-sm">Calibración exacta para que sigas circulando seguro.</p>
-        </div>
+        <div><h3 class="font-display font-extrabold text-lg text-white">Inflado y control de presión</h3><p class="mt-1 text-gray-400">Calibración exacta para seguir circulando seguro.</p></div>
       </article>
-      <article class="bg-carbon/80 border border-white/10 rounded-2xl p-5 flex gap-4">
+      <article class="rounded-xl border border-white/10 bg-asfalto p-5 flex gap-4">
         <i data-lucide="bike" class="w-8 h-8 text-vial shrink-0"></i>
-        <div>
-          <h3 class="font-display font-extrabold text-white">Motos, autos, utilitarios y flotas</h3>
-          <p class="mt-1 text-gray-400 text-sm">Atendemos motos, autos particulares, utilitarios y flotas comerciales.</p>
-        </div>
+        <div><h3 class="font-display font-extrabold text-lg text-white">Motos, autos, utilitarios y flotas</h3><p class="mt-1 text-gray-400">Atendemos motos, autos particulares, utilitarios y flotas comerciales.</p></div>
       </article>
     </div>
-    <a href="https://wa.me/c/5491123659346" target="_blank" rel="noopener noreferrer"
-       class="mt-6 flex items-center justify-center gap-3 bg-vial text-carbon font-display font-extrabold text-sm sm:text-base px-6 py-4 rounded-xl">
-      <i data-lucide="store" class="w-6 h-6"></i> Ver catálogo de servicios y productos en WhatsApp
+    <a href="https://wa.me/c/5491123659346" target="_blank" rel="noopener noreferrer" class="mt-6 flex items-center justify-center gap-3 bg-vial text-carbon font-display font-black text-sm sm:text-base py-4 px-5 rounded-xl text-center active:scale-[.98] sm:inline-flex">
+      <i data-lucide="store" class="w-6 h-6 shrink-0"></i>Ver catálogo de servicios y productos en WhatsApp
     </a>
   </div>
 </section>
 
 <!-- COBERTURA -->
-<section class="bg-carbon">
-  <div class="max-w-5xl mx-auto px-4 py-14">
-    <h2 class="font-display font-black text-white text-2xl sm:text-4xl">Zona de cobertura y base operativa</h2>
-    <p class="mt-3 text-gray-400 max-w-xl">Llegada rápida a estos barrios. Si estás cerca, escribinos igual.</p>
-    <ul class="mt-6 flex flex-wrap gap-2">
-      <li class="px-3 py-1.5 rounded-full bg-asfalto border border-vial/40 text-sm text-white flex items-center gap-1.5"><i data-lucide="map-pin" class="w-4 h-4 text-vial"></i>Barracas</li>
-      <li class="px-3 py-1.5 rounded-full bg-asfalto border border-vial/40 text-sm text-white flex items-center gap-1.5"><i data-lucide="map-pin" class="w-4 h-4 text-vial"></i>La Boca</li>
-      <li class="px-3 py-1.5 rounded-full bg-asfalto border border-vial/40 text-sm text-white flex items-center gap-1.5"><i data-lucide="map-pin" class="w-4 h-4 text-vial"></i>Constitución</li>
-      <li class="px-3 py-1.5 rounded-full bg-asfalto border border-vial/40 text-sm text-white flex items-center gap-1.5"><i data-lucide="map-pin" class="w-4 h-4 text-vial"></i>Parque Patricios</li>
-      <li class="px-3 py-1.5 rounded-full bg-asfalto border border-vial/40 text-sm text-white flex items-center gap-1.5"><i data-lucide="map-pin" class="w-4 h-4 text-vial"></i>San Telmo</li>
-      <li class="px-3 py-1.5 rounded-full bg-asfalto border border-vial/40 text-sm text-white flex items-center gap-1.5"><i data-lucide="map-pin" class="w-4 h-4 text-vial"></i>Puerto Madero</li>
-      <li class="px-3 py-1.5 rounded-full bg-asfalto border border-vial/40 text-sm text-white flex items-center gap-1.5"><i data-lucide="map-pin" class="w-4 h-4 text-vial"></i>Avellaneda</li>
-      <li class="px-3 py-1.5 rounded-full bg-asfalto border border-white/20 text-sm text-gray-300">y alrededores</li>
+<section class="bg-asfalto">
+  <div class="max-w-5xl mx-auto px-5 py-14 sm:py-20">
+    <h2 class="font-display font-black text-3xl sm:text-4xl text-white">Zona de cobertura y base operativa</h2>
+    <p class="mt-3 text-gray-400">Llegada rápida a estos barrios:</p>
+    <ul class="mt-5 flex flex-wrap gap-2">
+      <li class="flex items-center gap-1.5 rounded-full border border-vial/40 bg-carbon px-3.5 py-2 text-sm font-semibold text-white"><i data-lucide="map-pin" class="w-4 h-4 text-vial"></i>San Telmo</li>
+      <li class="flex items-center gap-1.5 rounded-full border border-vial/40 bg-carbon px-3.5 py-2 text-sm font-semibold text-white"><i data-lucide="map-pin" class="w-4 h-4 text-vial"></i>Barracas</li>
+      <li class="flex items-center gap-1.5 rounded-full border border-vial/40 bg-carbon px-3.5 py-2 text-sm font-semibold text-white"><i data-lucide="map-pin" class="w-4 h-4 text-vial"></i>Microcentro</li>
+      <li class="flex items-center gap-1.5 rounded-full border border-vial/40 bg-carbon px-3.5 py-2 text-sm font-semibold text-white"><i data-lucide="map-pin" class="w-4 h-4 text-vial"></i>Recoleta</li>
+      <li class="flex items-center gap-1.5 rounded-full border border-vial/40 bg-carbon px-3.5 py-2 text-sm font-semibold text-white"><i data-lucide="map-pin" class="w-4 h-4 text-vial"></i>Once</li>
+      <li class="flex items-center gap-1.5 rounded-full border border-vial/40 bg-carbon px-3.5 py-2 text-sm font-semibold text-white"><i data-lucide="map-pin" class="w-4 h-4 text-vial"></i>Almagro</li>
+      <li class="flex items-center gap-1.5 rounded-full border border-vial/40 bg-carbon px-3.5 py-2 text-sm font-semibold text-white"><i data-lucide="map-pin" class="w-4 h-4 text-vial"></i>Balvanera</li>
+      <li class="flex items-center gap-1.5 rounded-full border border-vial/40 bg-carbon px-3.5 py-2 text-sm font-semibold text-white"><i data-lucide="map-pin" class="w-4 h-4 text-vial"></i>Caballito</li>
+      <li class="flex items-center gap-1.5 rounded-full border border-vial/40 bg-carbon px-3.5 py-2 text-sm font-semibold text-white"><i data-lucide="map-pin" class="w-4 h-4 text-vial"></i>Paternal</li>
+      <li class="flex items-center gap-1.5 rounded-full border border-vial/40 bg-carbon px-3.5 py-2 text-sm font-semibold text-white"><i data-lucide="map-pin" class="w-4 h-4 text-vial"></i>Villa Crespo</li>
+      <li class="flex items-center gap-1.5 rounded-full border border-vial/40 bg-carbon px-3.5 py-2 text-sm font-semibold text-white"><i data-lucide="map-pin" class="w-4 h-4 text-vial"></i>Flores</li>
+      <li class="flex items-center gap-1.5 rounded-full border border-vial/40 bg-carbon px-3.5 py-2 text-sm font-semibold text-white"><i data-lucide="map-pin" class="w-4 h-4 text-vial"></i>Belgrano</li>
+      <li class="flex items-center gap-1.5 rounded-full border border-vial/40 bg-carbon px-3.5 py-2 text-sm font-semibold text-white"><i data-lucide="map-pin" class="w-4 h-4 text-vial"></i>Puerto Madero</li>
+      <li class="flex items-center gap-1.5 rounded-full border border-white/20 bg-carbon px-3.5 py-2 text-sm text-gray-300">y alrededores en CABA</li>
     </ul>
-    <div class="mt-6 rounded-2xl overflow-hidden border border-white/10 bg-asfalto">
-      <iframe title="Mapa: San Antonio 725, Barracas, CABA" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-        class="w-full h-72 sm:h-96 border-0"
-        src="https://www.google.com/maps?q=San+Antonio+725,+Barracas,+Buenos+Aires,+Argentina&output=embed"></iframe>
+    <p class="mt-6 flex items-start gap-2 text-gray-300"><i data-lucide="warehouse" class="w-5 h-5 text-vial mt-0.5 shrink-0"></i>Base operativa: San Antonio 725, Barracas, CABA.</p>
+    <div class="mt-4 overflow-hidden rounded-xl border border-white/10">
+      <iframe title="Mapa de Gomería Móvil Dereck" class="w-full h-72 sm:h-96 block" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=San+Antonio+725,+Barracas,+CABA,+Argentina&output=embed"></iframe>
     </div>
-    <p class="mt-3 text-sm text-gray-400 flex items-center gap-2"><i data-lucide="warehouse" class="w-4 h-4 text-vial"></i> Base: San Antonio 725, Barracas, CABA</p>
   </div>
 </section>
 
 <!-- FAQ -->
-<section class="bg-asfalto">
-  <div class="max-w-3xl mx-auto px-4 py-14">
-    <h2 class="font-display font-black text-white text-2xl sm:text-4xl">Preguntas frecuentes</h2>
-    <div class="mt-8 space-y-3" id="faq">
-      <div class="faq-item bg-carbon border border-white/10 rounded-xl">
-        <button class="w-full flex items-center justify-between gap-3 text-left px-5 py-4 font-display font-bold text-white" aria-expanded="false">
-          ¿Cuánto tardan en llegar?
-          <i data-lucide="chevron-down" class="chev w-5 h-5 text-vial shrink-0"></i>
-        </button>
-        <div class="faq-panel"><div><p class="px-5 pb-5 text-gray-400 text-sm">Depende de dónde estés y del tránsito del momento. En los barrios cercanos a la base la llegada es rápida. Mandanos tu ubicación por WhatsApp y te confirmamos el tiempo estimado al instante.</p></div></div>
+<section class="bg-carbon">
+  <div class="max-w-3xl mx-auto px-5 py-14 sm:py-20">
+    <h2 class="font-display font-black text-3xl sm:text-4xl text-white">Preguntas frecuentes</h2>
+    <div class="mt-8 space-y-3">
+      <div class="faq-item rounded-xl border border-white/10 bg-asfalto" data-open="false">
+        <button class="w-full flex items-center justify-between gap-4 text-left p-4 font-display font-bold text-white" aria-expanded="false">¿Cuánto tardan en llegar?<i data-lucide="chevron-down" class="chev w-5 h-5 text-vial shrink-0"></i></button>
+        <div class="faq-body"><div><p class="px-4 pb-4 text-gray-300">Depende de dónde estés y de la demanda del momento. Mandanos tu ubicación por WhatsApp y te confirmamos el tiempo estimado al instante. En los barrios cercanos a Barracas llegamos más rápido.</p></div></div>
       </div>
-      <div class="faq-item bg-carbon border border-white/10 rounded-xl">
-        <button class="w-full flex items-center justify-between gap-3 text-left px-5 py-4 font-display font-bold text-white" aria-expanded="false">
-          ¿Qué medios de pago aceptan?
-          <i data-lucide="chevron-down" class="chev w-5 h-5 text-vial shrink-0"></i>
-        </button>
-        <div class="faq-panel"><div><p class="px-5 pb-5 text-gray-400 text-sm">Aceptamos efectivo, transferencia y Mercado Pago.</p></div></div>
+      <div class="faq-item rounded-xl border border-white/10 bg-asfalto" data-open="false">
+        <button class="w-full flex items-center justify-between gap-4 text-left p-4 font-display font-bold text-white" aria-expanded="false">¿Qué medios de pago aceptan?<i data-lucide="chevron-down" class="chev w-5 h-5 text-vial shrink-0"></i></button>
+        <div class="faq-body"><div><p class="px-4 pb-4 text-gray-300">Efectivo, transferencia y Mercado Pago.</p></div></div>
       </div>
-      <div class="faq-item bg-carbon border border-white/10 rounded-xl">
-        <button class="w-full flex items-center justify-between gap-3 text-left px-5 py-4 font-display font-bold text-white" aria-expanded="false">
-          ¿Trabajan los domingos o feriados?
-          <i data-lucide="chevron-down" class="chev w-5 h-5 text-vial shrink-0"></i>
-        </button>
-        <div class="faq-panel"><div><p class="px-5 pb-5 text-gray-400 text-sm">Nuestro horario habitual es de lunes a sábado de 8 a 19 hs. Para domingos o feriados, escribinos por WhatsApp y consultá la disponibilidad.</p></div></div>
+      <div class="faq-item rounded-xl border border-white/10 bg-asfalto" data-open="false">
+        <button class="w-full flex items-center justify-between gap-4 text-left p-4 font-display font-bold text-white" aria-expanded="false">¿Trabajan los domingos o feriados?<i data-lucide="chevron-down" class="chev w-5 h-5 text-vial shrink-0"></i></button>
+        <div class="faq-body"><div><p class="px-4 pb-4 text-gray-300">Nuestro horario habitual es de lunes a sábado de 8 a 19 hs. Para domingos o feriados, escribinos por WhatsApp y te contamos si hay disponibilidad.</p></div></div>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- CTA FINAL -->
-<section class="bg-vial">
-  <div class="max-w-5xl mx-auto px-4 py-10 flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left">
-    <p class="font-display font-black text-carbon text-2xl sm:text-3xl">¿Estás varado? Escribinos ahora.</p>
-    <a href="https://wa.me/5491123659346?text=Hola%20Dereck!%20Necesito%20auxilio%20con%20una%20goma%2C%20te%20paso%20mi%20ubicaci%C3%B3n%3A" target="_blank" rel="noopener"
-       class="inline-flex items-center gap-2 bg-carbon text-white font-display font-extrabold px-6 py-4 rounded-xl">
-      <i data-lucide="message-circle" class="w-5 h-5 text-wa"></i> Pedir auxilio por WhatsApp
-    </a>
   </div>
 </section>
 </main>
 
 <!-- FOOTER -->
-<footer class="bg-carbon border-t border-white/10">
-  <div class="max-w-5xl mx-auto px-4 py-10 pb-28 grid gap-6 sm:grid-cols-3 text-sm text-gray-400">
-    <div>
-      <p class="font-display font-black text-white">GOMERÍA MÓVIL <span class="text-vial">DERECK</span></p>
-      <p class="mt-2">Auxilio de gomería en vía pública y a domicilio.</p>
-    </div>
+<footer class="bg-asfalto border-t border-white/10 pb-28">
+  <div class="max-w-5xl mx-auto px-5 py-10 grid gap-6 sm:grid-cols-3 text-sm text-gray-300">
+    <div><p class="font-display font-black text-white text-base">GOMERÍA MÓVIL <span class="text-vial">DERECK</span></p><p class="mt-2">Auxilio de neumáticos para motos y autos en CABA.</p></div>
+    <p class="flex items-start gap-2"><i data-lucide="map-pin" class="w-5 h-5 text-vial shrink-0"></i>San Antonio 725, Barracas, CABA</p>
     <div class="space-y-2">
-      <p class="flex gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-vial mt-0.5 shrink-0"></i> San Antonio 725, Barracas, CABA</p>
-      <p class="flex gap-2"><i data-lucide="clock" class="w-4 h-4 text-vial mt-0.5 shrink-0"></i> Lunes a sábado de 8:00 a 19:00 hs</p>
-    </div>
-    <div class="space-y-2">
-      <a href="tel:+541123659346" class="flex gap-2 hover:text-white"><i data-lucide="phone" class="w-4 h-4 text-vial mt-0.5 shrink-0"></i> +54 11 2365-9346</a>
-      <a href="https://wa.me/5491123659346" target="_blank" rel="noopener" class="flex gap-2 hover:text-white"><i data-lucide="message-circle" class="w-4 h-4 text-wa mt-0.5 shrink-0"></i> WhatsApp</a>
+      <p class="flex items-center gap-2"><i data-lucide="clock" class="w-5 h-5 text-vial"></i>Lunes a sábado de 8 a 19 hs</p>
+      <a href="tel:+541123659346" class="flex items-center gap-2 hover:text-white"><i data-lucide="phone" class="w-5 h-5 text-vial"></i>+54 11 2365-9346</a>
     </div>
   </div>
+  <p class="text-center text-xs text-gray-500 pb-2">© <span id="y"></span> Gomería Móvil Dereck</p>
 </footer>
 
 <!-- WHATSAPP FLOTANTE -->
-<a href="https://wa.me/5491123659346?text=Hola%20Dereck!%20Necesito%20auxilio%20con%20una%20goma%2C%20te%20paso%20mi%20ubicaci%C3%B3n%3A" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"
-   class="fixed bottom-4 right-4 z-50 grid place-items-center w-16 h-16 rounded-full bg-wa text-carbon shadow-xl shadow-black/50">
+<a href="https://wa.me/5491123659346?text=Hola%20Dereck!%20Necesito%20auxilio%20con%20una%20goma%2C%20te%20paso%20mi%20ubicaci%C3%B3n%3A" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"
+   class="fixed bottom-5 right-5 z-50 grid place-items-center w-16 h-16 rounded-full bg-wa text-carbon shadow-xl shadow-black/50 active:scale-95">
   <i data-lucide="message-circle" class="w-8 h-8"></i>
 </a>
 
-<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 <script>
-  if (window.lucide) lucide.createIcons();
-  document.querySelectorAll('#faq .faq-item').forEach(function (item) {
+  lucide.createIcons();
+  document.getElementById('y').textContent = new Date().getFullYear();
+  document.querySelectorAll('.faq-item').forEach(function(item){
     var btn = item.querySelector('button');
-    btn.addEventListener('click', function () {
-      var open = item.classList.toggle('faq-open');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.addEventListener('click', function(){
+      var open = item.dataset.open === 'true';
+      document.querySelectorAll('.faq-item').forEach(function(i){
+        i.dataset.open = 'false';
+        i.querySelector('button').setAttribute('aria-expanded','false');
+      });
+      if(!open){ item.dataset.open = 'true'; btn.setAttribute('aria-expanded','true'); }
     });
   });
 </script>
 </body>
-</html>
+  </html>
